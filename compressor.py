@@ -40,30 +40,48 @@ def compress(b):
 			64: 6
 		}
 
-		l2 = ['199', '195', ' = ', '[[Category:', ' as ', 'also ', '|newspaper=', 'books.google.com/books?id=', '===', 'Malaysia', 'which ', 'February', 'that ', 'his', 'language', 'national']
-		l1 = ['196', '200', '202', 'from ', 'was ', 'October', '|website=', "{{", '<ref name="', '>\r', '|location=', 'January', '{{cite news |', 'year', 'are', '|first', '|last', '|publisher=', '|date=', '. ', '|url-status=', 'August', 'https://web.archive.org/web/', '|archive-url=', '|archive-date=', '|access-date=', 'http://', '<ref>', '</ref>', '|title=', '\r\n', 'www.']
-		l = ['201', 'in ', 'and ', ' ', '}}', 'https://', 'of ', 'to', 'f>', ', ', 'the ', '[[', ']]', 'Singapore', 'url', 'on']
+		# 000 - byte
+		# 1aaaaa - letter (a-z), space, digit 0 - 4
+		# 01aaaaa - letter (A - Z), -, digit 5 - 9
+		# 0011 - l
+		# 00100 - l1
+		# 00101 - l2
+
+		l2 = ['June', 'May', 'that ', 'his', ' = ', 'was ', 'March', 'which ', 'April', 'from ', 'July', 'Malaysia', '|newspaper=', 'are', 'January', 'December']
+		l1 = ['language', 'year', '. ', ' as ', 'September', 'August', 'November', 'national', 'October', '|website=', '|last', 'February', '|first', '200', '\r\n', 'books.google.com/books?id=', '<ref name="', '|location=', '}}', '{{', '202', '|date=', 'in ', 'to', 'f>', '{{cite news |', ', ', '[[', ']]', '<ref>', 'www.', 'and ']
+		l = ['of ', 'http://', '</ref>', '|publisher=', '201', 'url', '|title=', '|url-status=', 'the ', '|archive-url=', '|archive-date=', 'on', '|access-date=', 'https://', 'https://web.archive.org/web/', 'Singapore']
 		k = find_starting_string(b, l2, i)
 		if k:
-			bits += [1, 1, 1]
+			bits += [0, 0, 1, 0, 1]
 			bits += to_bits(l2.index(k), 4)
 			i += len(bytes(k, 'utf-8'))
 		else:
 			k = find_starting_string(b, l1, i)
 			if k:
-				bits += [1, 1, 0]
+				bits += [0, 0, 1, 0, 0]
 				bits += to_bits(l1.index(k), 5)
 				i += len(bytes(k, 'utf-8'))
 			else:
 				k = find_starting_string(b, l, i)
 				if k:
-					bits += [1, 0]
+					bits += [0, 0, 1, 1]
 					bits += to_bits(l.index(k), 4)
 					i += len(bytes(k, 'utf-8'))
 				else:
-					bits += [0]
-					bits += to_bits(c, 8)
-					i += 1
+					if ord('a') <= c <= ord('z') or c == ord(' ') or ord('0') <= c <= ord('4'):
+						bits += [1]
+						index = (c - ord('a')) if ord('a') <= c <= ord('z') else 26 if c == ord(' ') else 27 + (c - ord('0'))
+						bits += to_bits(index, 5)
+						i += 1
+					elif ord('A') <= c <= ord('Z') or ord('5') <= c <= ord('9') or c == ord('-'):
+						bits += [0, 1]
+						index = (c - ord('A')) if ord('A') <= c <= ord('Z') else 26 if c == ord('-') else 27 + (c - ord('5'))
+						bits += to_bits(index, 5)
+						i += 1
+					else:
+						bits += [0, 0, 0]
+						bits += to_bits(c, 8)
+						i += 1
 	x = len(bits)
 	L = x % 8
 	bits = to_bits(L, 3) + bits
@@ -75,6 +93,7 @@ def compress(b):
 		l = [str(_) for _ in bits[8 * i:8 * i + 8]]
 		bytes_.append(int(''.join(l), 2))
 	return bytes(bytes_)
+
 
 compressed = compress(b)
 print('----', len(compressed))

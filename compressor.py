@@ -1,11 +1,14 @@
+import zlib, bz2, lzma
+
 file = open('wiki_x.txt', 'rb')
 b = file.read()
 file.close()
-import zlib, bz2, lzma
+
 print('////', len(b))
 print('zlib', len(zlib.compress(b, level=9)))
 print(' bz2', len(bz2.compress(b, 9)))
 print('lzma', len(lzma.compress(b, preset=9)))
+
 def to_bits(i, N=8):
 	return [int(i) for i in bin(i)[2:].zfill(N)]
 
@@ -18,10 +21,9 @@ def bytes_startswith(b1, b2, x):
 	return True
 
 def find_starting_string(b1, lst, x):
-	for i in lst:
-		b = i if type(i) == bytes else bytes(i, 'utf-8')
+	for b in lst:
 		if bytes_startswith(b1, b, x):
-			return i
+			return b
 	return None
 
 def compress(b):
@@ -30,6 +32,14 @@ def compress(b):
 	n = len(b)
 	flag = 0
 	F = 0
+
+	l2 = ['June', 'May', 'that ', 'his', ' = ', 'was ', 'March', 'which ', 'April', 'from ', 'July', 'Malaysia', '|newspaper=', 'are', 'January', 'December']
+	l1 = ['language', 'year', '. ', ' as ', 'September', 'August', 'November', 'national', 'October', '|website=', '|last', 'February', '|first', '200', '\r\n', 'books.google.com/books?id=', '<ref name="', '|location=', '}}', '{{', '202', '|date=', 'in ', 'to', 'f>', '{{cite news |', ', ', '[[', ']]', '<ref>', 'www.', 'and ']
+	l = ['of ', 'http://', '</ref>', '|publisher=', '201', 'url', '|title=', '|url-status=', 'the ', '|archive-url=', '|archive-date=', 'on', '|access-date=', 'https://', 'https://web.archive.org/web/', 'Singapore']
+
+	l2 = [bytes(i, 'utf-8') for i in l2]
+	l1 = [bytes(i, 'utf-8') for i in l1]
+	l = [bytes(i, 'utf-8') for i in l]
 	while i < n:
 		c = b[i]
 
@@ -47,26 +57,23 @@ def compress(b):
 		# 00100 - l1
 		# 00101 - l2
 
-		l2 = ['June', 'May', 'that ', 'his', ' = ', 'was ', 'March', 'which ', 'April', 'from ', 'July', 'Malaysia', '|newspaper=', 'are', 'January', 'December']
-		l1 = ['language', 'year', '. ', ' as ', 'September', 'August', 'November', 'national', 'October', '|website=', '|last', 'February', '|first', '200', '\r\n', 'books.google.com/books?id=', '<ref name="', '|location=', '}}', '{{', '202', '|date=', 'in ', 'to', 'f>', '{{cite news |', ', ', '[[', ']]', '<ref>', 'www.', 'and ']
-		l = ['of ', 'http://', '</ref>', '|publisher=', '201', 'url', '|title=', '|url-status=', 'the ', '|archive-url=', '|archive-date=', 'on', '|access-date=', 'https://', 'https://web.archive.org/web/', 'Singapore']
 		k = find_starting_string(b, l2, i)
 		if k:
 			bits += [0, 0, 1, 0, 1]
 			bits += to_bits(l2.index(k), 4)
-			i += len(bytes(k, 'utf-8'))
+			i += len(k)
 		else:
 			k = find_starting_string(b, l1, i)
 			if k:
 				bits += [0, 0, 1, 0, 0]
 				bits += to_bits(l1.index(k), 5)
-				i += len(bytes(k, 'utf-8'))
+				i += len(k)
 			else:
 				k = find_starting_string(b, l, i)
 				if k:
 					bits += [0, 0, 1, 1]
 					bits += to_bits(l.index(k), 4)
-					i += len(bytes(k, 'utf-8'))
+					i += len(k)
 				else:
 					if ord('a') <= c <= ord('z') or c == ord(' ') or ord('0') <= c <= ord('4'):
 						bits += [1]
@@ -93,7 +100,6 @@ def compress(b):
 		l = [str(_) for _ in bits[8 * i:8 * i + 8]]
 		bytes_.append(int(''.join(l), 2))
 	return bytes(bytes_)
-
 
 compressed = compress(b)
 print('----', len(compressed))

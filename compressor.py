@@ -12,17 +12,9 @@ print('lzma', len(lzma.compress(b, preset=9)))
 def to_bits(i, N=8):
 	return [int(i) for i in bin(i)[2:].zfill(N)]
 
-def bytes_startswith(b1, b2, x):
-	if x + len(b2) - 1 >= len(b1):
-		return False
-	for i in range(len(b2)):
-		if b1[x + i] != b2[i]:
-			return False
-	return True
-
 def find_starting_string(b1, lst, x):
 	for b in lst:
-		if bytes_startswith(b1, b, x):
+		if b1.startswith(b, x):
 			return b
 	return None
 

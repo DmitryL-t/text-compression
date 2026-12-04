@@ -10,9 +10,9 @@ def decompress(b):
 
 	bytes_ = bytearray()
 
-	l2 = ['|page=', '|newspaper=', 'books.google.com/books?id=', 'Malaysia', 'which ', 'that ', '|isbn=', 'December ', 'March ', 'language', 'June ', 'January ', 'September ', 'article', '199', 'April ', '196', 'was ', 'from ', 'November ', '|website=', 'national', 'May ', 'his', 'October ', 'July ', ' = ', 'August ', '<ref name="', '|location=', 'February ', 'world']
-	l1 = ['{{cite news |', 'year', ' as ', 'are', '|first', '|last', '|url=http://', 'port', 'first', '|publisher=', '|url=https://', '|date=', '. ', '|url-status=', 'https://web.archive.org/web/', '|archive-url=', '|archive-date=', 'to ', '.com/', '200', 'http://', '|access-date=', '.org/', '|year=', '</ref>', '|title=', 'on ', '202', '\r\n', 'www.', 'in ', 'and ']
-	l = ['{{', '}}', 'https://', 'of ', 'to', '<ref>', ', ', 'the ', '201', ']]', '[[', 'Singapore', 'url', 'the', 'an', 'on']
+	l2 = ['\n\n', '\n{{See also|', '{{cite journal ', 'more than', 'million', '|url-access=', '\n{{Main|', '{{Main|', '|last2=', '|first2=', '|page=', '|editor-', '|thumb|', '[[File:', '|newspaper=', 'is a', 'books.google.com/books?id=', '===', '|first1=', '|last1=', 'Malaysia', 'which ', 'that ', '|isbn=', 'December ', 'March ', 'language', 'June ', 'January ', 'September ', 'article', '199', 'April ', '==', '196', 'was ', 'has', 'November ', '|year=', '|website=', 'national', 'May ', 'his', 'October ', 'July ', ' = ', '|last=', 'August ', 'Asia', '<ref name="', '|location=', 'February ', 'by ', 'world', '.html', '{{cite news ', 'year', '|url-status=dead', '|url-status=live', 'by', '|first', '|last', '|url=http://', 'port']
+	l1 = ['first', 'its', '|publisher=', '|url=https://', '|date=', '. ', 'no', 'The ', '|url-status=', 'https://web.archive.org/web/', '|archive-date=', '|archive-url=', 'to ', '.com/', '<ref>{{cite ', '200', 'http://', '|access-date=', 'news', '.org/', '<ref>', '}}</ref>', '</ref>', '|title=', 'on ', '202', '\r\n', 'www.', 'in ', 'and ', '{{', '}}']
+	l = ['ci', 'https://', 'of ', 'to', ', ', 'the ', '201', 'of', ']]', '[[', 'Singapore', 'url', 'the', 'is', 'an', 'on']
 
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
@@ -55,9 +55,9 @@ def decompress(b):
 							bytes_ += l1[k]
 							i += 5 + 5
 						else:
-							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
+							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 6]]), 2)
 							bytes_ += l2[k]
-							i += 5 + 5
+							i += 5 + 6
 
 	return bytes(bytes_)
 

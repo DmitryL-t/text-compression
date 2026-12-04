@@ -30,8 +30,8 @@ def compress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
-	s1 = b' eisatrnolcdugm-ph1/0by2.fwv=53|'
-	s2 = b"49687SAkTCPMI,'BNxDELF_RHG():WOj"
+	s1 = b' eisatrnolcdugm-'
+	s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
 
 	L_ = []
 	for i in l2:
@@ -56,7 +56,7 @@ def compress(b):
 		}
 
 		# 000 - byte
-		# 1aaaaa - s1 bytes
+		# 1aaaa - s1 bytes
 		# 01aaaaa - s2 bytes
 		# 0011 - l
 		# 00100 - l1
@@ -68,7 +68,7 @@ def compress(b):
 			if c in s1:
 				bits += [1]
 				index = s1.index(c)
-				bits += to_bits(index, 5)
+				bits += to_bits(index, 4)
 				i += 1
 			elif c in s2:
 				bits += [0, 1]

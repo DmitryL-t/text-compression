@@ -10,9 +10,9 @@ def decompress(b):
 
 	bytes_ = bytearray()
 
-	l2 = ['\n\n', '\n{{See also|', '{{cite journal ', 'more than', 'million', '|url-access=', '\n{{Main|', '{{Main|', '|last2=', '|first2=', '|page=', '|editor-', '|thumb|', '[[File:', '|newspaper=', 'is a', 'books.google.com/books?id=', '===', '|first1=', '|last1=', 'Malaysia', 'which ', 'that ', '|isbn=', 'December ', 'March ', 'language', 'June ', 'January ', 'September ', 'article', '199', 'April ', '==', '196', 'was ', 'has', 'November ', '|year=', '|website=', 'national', 'May ', 'his', 'October ', 'July ', ' = ', '|last=', 'August ', 'Asia', '<ref name="', '|location=', 'February ', 'by ', 'world', '.html', '{{cite news ', 'year', '|url-status=dead', '|url-status=live', 'by', '|first', '|last', '|url=http://', 'port']
-	l1 = ['first', 'its', '|publisher=', '|url=https://', '|date=', '. ', 'no', 'The ', '|url-status=', 'https://web.archive.org/web/', '|archive-date=', '|archive-url=', 'to ', '.com/', '<ref>{{cite ', '200', 'http://', '|access-date=', 'news', '.org/', '<ref>', '}}</ref>', '</ref>', '|title=', 'on ', '202', '\r\n', 'www.', 'in ', 'and ', '{{', '}}']
-	l = ['ci', 'https://', 'of ', 'to', ', ', 'the ', '201', 'of', ']]', '[[', 'Singapore', 'url', 'the', 'is', 'an', 'on']
+	l2 = ['{{cite journal ', 'more than', '|url-access=', '[[Category:', '{{Main|', '\n{{Main|', '|last2=', '|first2=', '|page=', '|thumb|', '|editor-', '[[File:', '|newspaper=', 'is a', 'books.google.com/books?id=', '===', '|first1=', '|last1=', 'Malaysia', 'which ', 'that ', '|isbn=', 'December ', 'March ', 'language', 'June ', 'January ', 'September ', 'article', '199', 'April ', '196', 'was ', 'Times', 'has', 'November ', '|year=', '|website=', 'national', 'May ', 'his', 'October ', 'July ', ' = ', '|last=', 'August ', 'Asia', '<ref name="', '|location=', 'February ', 'by ', 'world', '.html', '{{cite news ', 'year', '|url-status=dead', '|url-status=live', 'by', '|first', '|last', '|url=http://', "'s ", 'port', 'first']
+	l1 = ['its', '|publisher=', '|url=https://', '|date=', '. ', 'no', 'The ', 'singapore', '|url-status=', 'https://web.archive.org/web/', '|archive-url=', '|archive-date=', 'to ', '.com/', 'an ', '<ref>{{cite ', '200', 'http://', '|access-date=', 'news', '.org/', '<ref>', '}}</ref>', '</ref>', ']] ', '|title=', 'on ', '202', '\r\n', 'www.', 'in ', 'and ']
+	l = ['}}', '{{', 'https://', ' [[', 'of ', 'to', ', ', 'the ', '201', 'of', ']]', '[[', 'Singapore', 'url', 'is', 'in']
 
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]

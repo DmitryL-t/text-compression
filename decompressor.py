@@ -10,10 +10,10 @@ def decompress(b):
 
 	bytes_ = bytearray()
 
-	l2 = ['June', 'May', 'that ', 'his', ' = ', 'was ', 'March', 'which ', 'April', 'from ', 'July', 'Malaysia', '|newspaper=', 'are', 'January', 'December']
-	l1 = ['language', 'year', '. ', ' as ', 'September', 'August', 'November', 'national', 'October', '|website=', '|last', 'February', '|first', '200', '\r\n', 'books.google.com/books?id=', '<ref name="', '|location=', '}}', '{{', '202', '|date=', 'in ', 'to', 'f>', '{{cite news |', ', ', '[[', ']]', '<ref>', 'www.', 'and ']
-	l = ['of ', 'http://', '</ref>', '|publisher=', '201', 'url', '|title=', '|url-status=', 'the ', '|archive-url=', '|archive-date=', 'on', '|access-date=', 'https://', 'https://web.archive.org/web/', 'Singapore']
-	
+	l2 = ['|page=', '|newspaper=', 'books.google.com/books?id=', 'Malaysia', 'which ', 'that ', '|isbn=', 'December ', 'March ', 'language', 'June ', 'January ', 'September ', 'article', '199', 'April ', '196', 'was ', 'from ', 'November ', '|website=', 'national', 'May ', 'his', 'October ', 'July ', ' = ', 'August ', '<ref name="', '|location=', 'February ', 'world']
+	l1 = ['{{cite news |', 'year', ' as ', 'are', '|first', '|last', '|url=http://', 'port', 'first', '|publisher=', '|url=https://', '|date=', '. ', '|url-status=', 'https://web.archive.org/web/', '|archive-url=', '|archive-date=', 'to ', '.com/', '200', 'http://', '|access-date=', '.org/', '|year=', '</ref>', '|title=', 'on ', '202', '\r\n', 'www.', 'in ', 'and ']
+	l = ['{{', '}}', 'https://', 'of ', 'to', '<ref>', ', ', 'the ', '201', ']]', '[[', 'Singapore', 'url', 'the', 'an', 'on']
+
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
@@ -52,9 +52,9 @@ def decompress(b):
 							bytes_ += l1[k]
 							i += 5 + 5
 						else:
-							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 4]]), 2)
+							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
 							bytes_ += l2[k]
-							i += 5 + 4
+							i += 5 + 5
 
 	return bytes(bytes_)
 

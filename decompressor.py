@@ -17,20 +17,23 @@ def decompress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
+	s1 = b' eisatrnolcdugm-ph1/0by2.fwv=53|'
+	s2 = b"49687SAkTCPMI,'BNxDELF_RHG():WOj"
+
 	n = len(bits)
 	i = 0
 	while i < n:
 		f1 = bits[i]
 		if f1 == 1:
 			index = int(''.join([str(_) for _ in bits[i + 1:i + 1 + 5]]), 2)
-			x = ord('a') + index if index <= 25 else ord(' ') if index == 26 else ord('0') + (index - 27)
+			x = s1[index]
 			bytes_.append(x)
 			i += 1 + 5
 		else:
 			f2 = bits[i + 1]
 			if f2 == 1:
 				index = int(''.join([str(_) for _ in bits[i + 2:i + 2 + 5]]), 2)
-				x = ord('A') + index if index <= 25 else ord('-') if index == 26 else ord('5') + (index - 27)
+				x = s2[index]
 				bytes_.append(x)
 				i += 2 + 5
 			else:

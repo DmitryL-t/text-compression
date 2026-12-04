@@ -1,5 +1,4 @@
 import zlib, bz2, lzma
-
 file = open('wiki_x.txt', 'rb')
 b = file.read()
 file.close()
@@ -20,7 +19,6 @@ def find_starting_string(b1, lst, x):
 
 def compress(b):
 	bits = []
-	i = 0
 	n = len(b)
 	flag = 0
 	F = 0
@@ -32,6 +30,19 @@ def compress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
+	L_ = []
+	for i in l2:
+		L_.append(('l2', i))
+	for i in l1:
+		L_.append(('l1', i))
+	for i in l:
+		L_.append(('l', i))
+	L = [[] for _ in range(256)]
+	for j, k in L_:
+		byte = k[0]
+		L[byte].append((j, k))
+
+	i = 0
 	while i < n:
 		c = b[i]
 
@@ -48,39 +59,38 @@ def compress(b):
 		# 0011 - l
 		# 00100 - l1
 		# 00101 - l2
-
-		k = find_starting_string(b, l2, i)
-		if k:
-			bits += [0, 0, 1, 0, 1]
-			bits += to_bits(l2.index(k), 4)
-			i += len(k)
+		matches = L[c]
+		matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
+		matches = [j for j in matches if b.startswith(j[1], i)]
+		if len(matches) == 0:
+			if ord('a') <= c <= ord('z') or c == ord(' ') or ord('0') <= c <= ord('4'):
+				bits += [1]
+				index = (c - ord('a')) if ord('a') <= c <= ord('z') else 26 if c == ord(' ') else 27 + (c - ord('0'))
+				bits += to_bits(index, 5)
+				i += 1
+			elif ord('A') <= c <= ord('Z') or ord('5') <= c <= ord('9') or c == ord('-'):
+				bits += [0, 1]
+				index = (c - ord('A')) if ord('A') <= c <= ord('Z') else 26 if c == ord('-') else 27 + (c - ord('5'))
+				bits += to_bits(index, 5)
+				i += 1
+			else:
+				bits += [0, 0, 0]
+				bits += to_bits(c, 8)
+				i += 1
 		else:
-			k = find_starting_string(b, l1, i)
-			if k:
+			t, k = matches[0]
+			if t == 'l2':
+				bits += [0, 0, 1, 0, 1]
+				bits += to_bits(l2.index(k), 4)
+				i += len(k)
+			elif t == 'l1':
 				bits += [0, 0, 1, 0, 0]
 				bits += to_bits(l1.index(k), 5)
 				i += len(k)
 			else:
-				k = find_starting_string(b, l, i)
-				if k:
-					bits += [0, 0, 1, 1]
-					bits += to_bits(l.index(k), 4)
-					i += len(k)
-				else:
-					if ord('a') <= c <= ord('z') or c == ord(' ') or ord('0') <= c <= ord('4'):
-						bits += [1]
-						index = (c - ord('a')) if ord('a') <= c <= ord('z') else 26 if c == ord(' ') else 27 + (c - ord('0'))
-						bits += to_bits(index, 5)
-						i += 1
-					elif ord('A') <= c <= ord('Z') or ord('5') <= c <= ord('9') or c == ord('-'):
-						bits += [0, 1]
-						index = (c - ord('A')) if ord('A') <= c <= ord('Z') else 26 if c == ord('-') else 27 + (c - ord('5'))
-						bits += to_bits(index, 5)
-						i += 1
-					else:
-						bits += [0, 0, 0]
-						bits += to_bits(c, 8)
-						i += 1
+				bits += [0, 0, 1, 1]
+				bits += to_bits(l.index(k), 4)
+				i += len(k)
 	x = len(bits)
 	L = x % 8
 	bits = to_bits(L, 3) + bits

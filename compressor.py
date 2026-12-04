@@ -30,6 +30,9 @@ def compress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
+	s1 = b' eisatrnolcdugm-ph1/0by2.fwv=53|'
+	s2 = b"49687SAkTCPMI,'BNxDELF_RHG():WOj"
+
 	L_ = []
 	for i in l2:
 		L_.append(('l2', i))
@@ -41,7 +44,6 @@ def compress(b):
 	for j, k in L_:
 		byte = k[0]
 		L[byte].append((j, k))
-
 	i = 0
 	while i < n:
 		c = b[i]
@@ -54,8 +56,8 @@ def compress(b):
 		}
 
 		# 000 - byte
-		# 1aaaaa - letter (a-z), space, digit 0 - 4
-		# 01aaaaa - letter (A - Z), -, digit 5 - 9
+		# 1aaaaa - s1 bytes
+		# 01aaaaa - s2 bytes
 		# 0011 - l
 		# 00100 - l1
 		# 00101 - l2
@@ -63,14 +65,14 @@ def compress(b):
 		matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
 		matches = [j for j in matches if b.startswith(j[1], i)]
 		if len(matches) == 0:
-			if ord('a') <= c <= ord('z') or c == ord(' ') or ord('0') <= c <= ord('4'):
+			if c in s1:
 				bits += [1]
-				index = (c - ord('a')) if ord('a') <= c <= ord('z') else 26 if c == ord(' ') else 27 + (c - ord('0'))
+				index = s1.index(c)
 				bits += to_bits(index, 5)
 				i += 1
-			elif ord('A') <= c <= ord('Z') or ord('5') <= c <= ord('9') or c == ord('-'):
+			elif c in s2:
 				bits += [0, 1]
-				index = (c - ord('A')) if ord('A') <= c <= ord('Z') else 26 if c == ord('-') else 27 + (c - ord('5'))
+				index = s2.index(c)
 				bits += to_bits(index, 5)
 				i += 1
 			else:

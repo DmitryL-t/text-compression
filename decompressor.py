@@ -17,18 +17,24 @@ def decompress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
-	s1 = b' eisatrnolcdugm-'
-	s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
 
+	k_ = 'afterletter'
 	n = len(bits)
 	i = 0
 	while i < n:
+		if k_ == 'afterletter':
+			s1 = b' eisatrnolcdugm-'
+			s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
+		else:
+			s1 = b'S eisatrnolcdugm'
+			s2 = b"ph1/0by2.fwv=53|49687-AkTCPMI,'B"
 		f1 = bits[i]
 		if f1 == 1:
 			index = int(''.join([str(_) for _ in bits[i + 1:i + 1 + 4]]), 2)
 			x = s1[index]
 			bytes_.append(x)
 			i += 1 + 4
+			k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 		else:
 			f2 = bits[i + 1]
 			if f2 == 1:
@@ -36,28 +42,33 @@ def decompress(b):
 				x = s2[index]
 				bytes_.append(x)
 				i += 2 + 5
+				k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 			else:
 				f3 = bits[i + 2]
 				if f3 == 0:
 					x = int(''.join([str(_) for _ in bits[i + 3:i + 3 + 8]]), 2)
 					bytes_.append(x)
 					i += 3 + 8
+					k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 				else:
 					f4 = bits[i + 3]
 					if f4 == 1:
 						k = int(''.join([str(_) for _ in bits[i + 4:i + 4 + 4]]), 2)
 						bytes_ += l[k]
 						i += 4 + 4
+						k_ = 'afterletter'
 					else:
 						f5 = bits[i + 4]
 						if f5 == 0:
 							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
 							bytes_ += l1[k]
 							i += 5 + 5
+							k_ = 'afterletter'
 						else:
 							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 6]]), 2)
 							bytes_ += l2[k]
 							i += 5 + 6
+							k_ = 'afterletter'
 
 	return bytes(bytes_)
 

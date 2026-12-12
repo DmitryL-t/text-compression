@@ -30,9 +30,7 @@ def compress(b):
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
-	s1 = b' eisatrnolcdugm-'
-	s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
-
+	
 	L_ = []
 	for i in l2:
 		L_.append(('l2', i))
@@ -44,16 +42,10 @@ def compress(b):
 	for j, k in L_:
 		byte = k[0]
 		L[byte].append((j, k))
+	k_ = 'afterletter'
 	i = 0
 	while i < n:
 		c = b[i]
-
-		M = {
-			8: 3,
-			16: 4,
-			32: 5,
-			64: 6
-		}
 
 		# 000 - byte
 		# 1aaaa - s1 bytes
@@ -61,38 +53,83 @@ def compress(b):
 		# 0011 - l
 		# 00100 - l1
 		# 00101 - l2
-		matches = L[c]
-		matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
-		matches = [j for j in matches if b.startswith(j[1], i)]
-		if len(matches) == 0:
-			if c in s1:
-				bits += [1]
-				index = s1.index(c)
-				bits += to_bits(index, 4)
-				i += 1
-			elif c in s2:
-				bits += [0, 1]
-				index = s2.index(c)
-				bits += to_bits(index, 5)
-				i += 1
+		if k_ == 'afterletter':
+			s1 = b' eisatrnolcdugm-'
+			s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
+			matches = L[c]
+			matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
+			matches = [j for j in matches if b.startswith(j[1], i)]
+			if len(matches) == 0:
+				if c in s1:
+					bits += [1]
+					index = s1.index(c)
+					bits += to_bits(index, 4)
+					i += 1
+					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
+				elif c in s2:
+					bits += [0, 1]
+					index = s2.index(c)
+					bits += to_bits(index, 5)
+					i += 1
+				else:
+					bits += [0, 0, 0]
+					bits += to_bits(c, 8)
+					i += 1
 			else:
-				bits += [0, 0, 0]
-				bits += to_bits(c, 8)
-				i += 1
+				t, k = matches[0]
+				if t == 'l2':
+					bits += [0, 0, 1, 0, 1]
+					bits += to_bits(l2.index(k), 6)
+					i += len(k)
+				elif t == 'l1':
+					bits += [0, 0, 1, 0, 0]
+					bits += to_bits(l1.index(k), 5)
+					i += len(k)
+				else:
+					bits += [0, 0, 1, 1]
+					bits += to_bits(l.index(k), 4)
+					i += len(k)
 		else:
-			t, k = matches[0]
-			if t == 'l2':
-				bits += [0, 0, 1, 0, 1]
-				bits += to_bits(l2.index(k), 6)
-				i += len(k)
-			elif t == 'l1':
-				bits += [0, 0, 1, 0, 0]
-				bits += to_bits(l1.index(k), 5)
-				i += len(k)
+			s1 = b'S eisatrnolcdugm'
+			s2 = b"ph1/0by2.fwv=53|49687-AkTCPMI,'B"
+			matches = L[c]
+			matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
+			matches = [j for j in matches if b.startswith(j[1], i)]
+			if len(matches) == 0:
+				if c in s1:
+					bits += [1]
+					index = s1.index(c)
+					bits += to_bits(index, 4)
+					i += 1
+					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
+				elif c in s2:
+					bits += [0, 1]
+					index = s2.index(c)
+					bits += to_bits(index, 5)
+					i += 1
+					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
+				else:
+					bits += [0, 0, 0]
+					bits += to_bits(c, 8)
+					i += 1
+					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 			else:
-				bits += [0, 0, 1, 1]
-				bits += to_bits(l.index(k), 4)
-				i += len(k)
+				t, k = matches[0]
+				if t == 'l2':
+					bits += [0, 0, 1, 0, 1]
+					bits += to_bits(l2.index(k), 6)
+					i += len(k)
+					k_ = 'afterletter'
+				elif t == 'l1':
+					bits += [0, 0, 1, 0, 0]
+					bits += to_bits(l1.index(k), 5)
+					i += len(k)
+					k_ = 'afterletter'
+				else:
+					bits += [0, 0, 1, 1]
+					bits += to_bits(l.index(k), 4)
+					i += len(k)
+					k_ = 'afterletter'
 	x = len(bits)
 	L = x % 8
 	bits = to_bits(L, 3) + bits

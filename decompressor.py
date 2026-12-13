@@ -26,8 +26,8 @@ def decompress(b):
 			s1 = b' eisatrnolcdugm-'
 			s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
 		else:
-			s1 = b' 1ABISacehiprst|'
-			s2 = b"',-./023456789=CMPTbdfgklmnouvwy"
+			s1 = b'|taoS2i[wsc Abpf'
+			s2 = b"rnMTmlhedCJIP1F(DBNOEHgLR=GWuU{'"
 		f1 = bits[i]
 		if f1 == 1:
 			index = int(''.join([str(_) for _ in bits[i + 1:i + 1 + 4]]), 2)

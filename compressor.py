@@ -56,6 +56,7 @@ def compress(b):
 		if k_ == 'afterletter':
 			s1 = b' eisatrnolcdugm-'
 			s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
+
 			matches = L[c]
 			matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
 			matches = [j for j in matches if b.startswith(j[1], i)]
@@ -90,8 +91,8 @@ def compress(b):
 					bits += to_bits(l.index(k), 4)
 					i += len(k)
 		else:
-			s1 = b' 1ABISacehiprst|'
-			s2 = b"',-./023456789=CMPTbdfgklmnouvwy"
+			s1 = b'|taoS2i[wsc Abpf'
+			s2 = b"rnMTmlhedCJIP1F(DBNOEHgLR=GWuU{'"
 			matches = L[c]
 			matches = sorted(matches, key=lambda x:0 if x[0] == 'l2' else 1 if x[0] == 'l1' else 2)
 			matches = [j for j in matches if b.startswith(j[1], i)]

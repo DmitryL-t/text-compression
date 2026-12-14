@@ -1,6 +1,13 @@
 file = open('wiki_singapore.bytes', 'rb')
 b = file.read()
 file.close()
+
+def ends_with_space_k(b):
+	if b[-1] == ord(' '):
+		return 'afterspace'
+	else:
+		return 'afterletter'
+
 def decompress(b):
 	bits = []
 	for i in b:
@@ -10,13 +17,21 @@ def decompress(b):
 
 	bytes_ = bytearray()
 
-	l2 = ['books.google.com/books?id=', ' |url-status=dead', ' |url-status=live', ' |url=https://', ' |url-access=', ' |url=http://', ' |newspaper=', '{{cite news ', ' |publisher=', '[[Category:', '<ref name="', ' |location=', ' |journal=', 'September ', ' |website=', ' |first2=', ' |author=', ' |first1=', 'December ', 'November ', 'February ', '|editor-', ' |pages=', ' |last1=', 'Malaysia', 'language', 'January ', 'national', 'October ', ' |first=', ' |page=', '[[File:', ' |isbn=', 'article', ' |work=', ' |year=', ' |last=', 'August ', 'which ', 'March ', 'April ', 'that ', 'June ', 'Times', 'July ', 'with ', 'times', 'world', '.html', '.gov.', 'first', 'was ', 'May ', 'Asia', 'asia', 'with', 'name', 'year', ' is ', 'port', 'by ', "'s ", 'its', ' a ']
-	l1 = [' |archive-url=https://web.archive.org/web/', 'https://web.archive.org/web/', ' |archive-date=', ' |archive-url=', ' |access-date=', ' |url-status=', '<ref>{{cite ', 'singapore', '}}</ref>', ' |title=', ' |date=', 'http://', '</ref>', '.com/', '.org/', '<ref>', ' and ', 'The ', 'news', ' in ', 'www.', 'and ', 'gov', 'to ', 'an ', '200', ']] ', 'on ', '202', 'in ', '\r\n', '}}']
-	l = ['Singapore', 'https://', ' the ', ' of ', 'the ', ' [[', 'of ', '201', 'the', '{{', ', ', 'of', '[[', ']]', 'is', 'in']
+	l2 = [' |url-access=', '[[Category:', ' |first2=', '.gov.', '[[File:', ' |pages=', ' |newspaper=', 'books.google.com/books?id=', ' |first1=', ' |last1=', ' |isbn=', 'article', 'world', 'national', ' |work=', 'and ', ' |year=', ' |website=', ' |first=', ' |last=', '<ref name="', 'asia', 'year', 'times', ' |location=', '.html', ' |url-status=dead', '{{cite news ', ' |url-status=live', ' is ', ' |url=http://', 'The ']
+	l1 = ['its', '202', "'s ", 'port', 'first', '200', 'news', ' |author=', 'the', ' a ', ' |url=https://', ' |publisher=', 'gov', ' |date=', ' |url-status=', 'singapore', ' |archive-url=https://web.archive.org/web/', ' |archive-url=', ' |archive-date=', 'https://web.archive.org/web/', 'an ', '.com/', '<ref>{{cite ', ' |access-date=', 'http://', '201', 'Singapore', '.org/', 'on ', '<ref>', '}}</ref>', '</ref>']
+	l = [']] ', ' |title=', ' in ', ' and ', '\r\n', 'www.', '{{', '}}', 'https://', ' [[', ' of ', ', ', ' the ', ']]', 'is', 'in']
 
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
+
+	l2_ = ['national', '|url-access=', '|journal=', '|first2=', '|author=', '|page=', '|editor-', 'first', 'Malaysia', 'year', '|pages=', '|newspaper=', 'language', 'gov', '|first1=', 'its', '|last1=', 'which ', 'that ', 'world', '|isbn=', 'December ', 'June ', 'September ', 'March ', 'January ', '{{', 'April ', '|work=', 'Asia', 'from ', 'was ']
+	l1_ = ['from', 'Times', 'November ', '|year=', '|website=', 'May ', 'October ', 'July ', '|first=', '|last=', 'August ', 'with ', 'on ', 'The ', '|location=', 'with', 'by ', 'name', 'February ', '200', '|url-status=dead', '|url-status=live', 'news', 'is ', '|url=http://', 'is', 'a ', '|url=https://', '|publisher=', '|date=', '|url-status=', '|archive-url=https://web.archive.org/web/']
+	l_ = ['|archive-url=', '|archive-date=', 'to ', '202', '|access-date=', '|title=', 'in ', 'and ', '201', 'Singapore', 'in', '[[', 'of ', 'of', 'the ', 'the']
+
+	l2_ = [bytes(i, 'utf-8') for i in l2_]
+	l1_ = [bytes(i, 'utf-8') for i in l1_]
+	l_ = [bytes(i, 'utf-8') for i in l_]
 
 	k_ = 'afterletter'
 	n = len(bits)
@@ -54,21 +69,33 @@ def decompress(b):
 					f4 = bits[i + 3]
 					if f4 == 1:
 						k = int(''.join([str(_) for _ in bits[i + 4:i + 4 + 4]]), 2)
-						bytes_ += l[k]
+						if k_ == 'afterletter':
+							b_ = l[k]
+						else:
+							b_ = l_[k]
+						bytes_ += b_
 						i += 4 + 4
-						k_ = 'afterletter'
+						k_ = ends_with_space_k(b_)
 					else:
 						f5 = bits[i + 4]
 						if f5 == 0:
 							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
-							bytes_ += l1[k]
+							if k_ == 'afterletter':
+								b_ = l1[k]
+							else:
+								b_ = l1_[k]
+							bytes_ += b_
 							i += 5 + 5
-							k_ = 'afterletter'
+							k_ = ends_with_space_k(b_)
 						else:
-							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 6]]), 2)
-							bytes_ += l2[k]
-							i += 5 + 6
-							k_ = 'afterletter'
+							k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
+							if k_ == 'afterletter':
+								b_ = l2[k]
+							else:
+								b_ = l2_[k]
+							bytes_ += b_
+							i += 5 + 5
+							k_ = ends_with_space_k(b_)
 
 	return bytes(bytes_)
 

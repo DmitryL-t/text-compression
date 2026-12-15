@@ -43,9 +43,9 @@ def compress(b):
 		byte = k[0]
 		L[byte].append((j, k))
 
-	l2_ = ['national', '|url-access=', '|journal=', '|first2=', '|author=', '|page=', '|editor-', 'first', 'Malaysia', 'year', '|pages=', '|newspaper=', 'language', 'gov', '|first1=', 'its', '|last1=', 'which ', 'that ', 'world', '|isbn=', 'December ', 'June ', 'September ', 'March ', 'January ', '{{', 'April ', '|work=', 'Asia', 'from ', 'was ']
-	l1_ = ['from', 'Times', 'November ', '|year=', '|website=', 'May ', 'October ', 'July ', '|first=', '|last=', 'August ', 'with ', 'on ', 'The ', '|location=', 'with', 'by ', 'name', 'February ', '200', '|url-status=dead', '|url-status=live', 'news', 'is ', '|url=http://', 'is', 'a ', '|url=https://', '|publisher=', '|date=', '|url-status=', '|archive-url=https://web.archive.org/web/']
-	l_ = ['|archive-url=', '|archive-date=', 'to ', '202', '|access-date=', '|title=', 'in ', 'and ', '201', 'Singapore', 'in', '[[', 'of ', 'of', 'the ', 'the']
+	l2_ = ['|url-access=', '|newspaper=', 'September ', '|journal=', 'December ', '|first2=', '|author=', '|editor-', 'Malaysia', 'language', '|first1=', 'January ', '|pages=', '|last1=', '|page=', 'nation', 'which ', '|isbn=', 'March ', 'April ', '|work=', 'first', 'that ', 'world', 'June ', 'from ', 'year', 'also', 'has ', 'Asia', 'from', 'its']
+	l1_ = ['|url-status=dead', '|url-status=live', '|url=https://', '|url=http://', '|url-status=', '|publisher=', '|location=', 'November ', '|website=', 'February ', 'October ', '|first=', 'August ', 'of the ', '|year=', '|last=', '|date=', 'Times', 'July ', 'with ', 'was ', 'May ', 'The ', 'with', 'name', 'news', 'on ', 'by ', '200', 'is ', 'is', 'a ']
+	l_ = ['|archive-url=https://web.archive.org/web/', '|archive-date=', '|archive-url=', '|access-date=', 'Singapore', 'and ', 'the ', 'to ', '202', 'in ', '201', 'of ', 'the', 'in', '[[', 'of']
 
 	l2_ = [bytes(i, 'utf-8') for i in l2_]
 	l1_ = [bytes(i, 'utf-8') for i in l1_]

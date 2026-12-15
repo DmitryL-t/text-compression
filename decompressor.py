@@ -25,9 +25,9 @@ def decompress(b):
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
 
-	l2_ = ['|url-access=', '|newspaper=', 'September ', '|journal=', 'December ', '|first2=', '|author=', '|editor-', 'Malaysia', 'language', '|first1=', 'January ', '|pages=', '|last1=', '|page=', 'nation', 'which ', '|isbn=', 'March ', 'April ', '|work=', 'first', 'that ', 'world', 'June ', 'from ', 'year', 'also', 'has ', 'Asia', 'from', 'its']
-	l1_ = ['|url-status=dead', '|url-status=live', '|url=https://', '|url=http://', '|url-status=', '|publisher=', '|location=', 'November ', '|website=', 'February ', 'October ', '|first=', 'August ', 'of the ', '|year=', '|last=', '|date=', 'Times', 'July ', 'with ', 'was ', 'May ', 'The ', 'with', 'name', 'news', 'on ', 'by ', '200', 'is ', 'is', 'a ']
-	l_ = ['|archive-url=https://web.archive.org/web/', '|archive-date=', '|archive-url=', '|access-date=', 'Singapore', 'and ', 'the ', 'to ', '202', 'in ', '201', 'of ', 'the', 'in', '[[', 'of']
+	l2_ = ['Japan', 'media', 'September ', '|journal=', 'December ', 'is the ', 'their', '|editor-', 'Malaysia', 'language', 'and the ', 'January ', 'best', 'second', '|page=', 'nation', 'which ', 'have', 'March ', 'April ', 'level', 'first', 'that ', 'world', 'June ', 'from ', 'year', 'also', 'has ', 'Asia', 'from', 'its']
+	l1_ = ['|url-status=dead', 'one of', '|url=https://', '|url=http://', '|url-status=', 'over', 'includ', 'November ', 'South', 'February ', 'October ', 'part', 'Chin', 'of the ', 'known ', '|last=', '|date=', 'Times', 'July ', 'with ', 'was ', 'May ', 'The ', 'with', 'name', 'news', 'on ', 'by ', '200', 'is ', 'is', 'a ']
+	l_ = ['|archive-url=https://web.archive.org/web/', 'August ', 'public', 'per', 'Singapore', 'and ', 'the ', 'to ', '202', 'in ', '201', 'of ', 'the', 'in', '[[', 'of']
 
 	l2_ = [bytes(i, 'utf-8') for i in l2_]
 	l1_ = [bytes(i, 'utf-8') for i in l1_]

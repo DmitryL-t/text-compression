@@ -50,7 +50,7 @@ def compress(b):
 	l2_ = [bytes(i, 'utf-8') for i in l2_]
 	l1_ = [bytes(i, 'utf-8') for i in l1_]
 	l_ = [bytes(i, 'utf-8') for i in l_]
-	
+
 	L_ = []
 	for i in l2_:
 		L_.append(('l2', i))
@@ -66,14 +66,13 @@ def compress(b):
 	i = 0
 	while i < n:
 		c = b[i]
-
-		# 000 - byte
-		# 1aaaa - s1 bytes
-		# 01aaaaa - s2 bytes
-		# 0011 - l
-		# 00100 - l1
-		# 00101 - l2
 		if k_ == 'afterletter':
+			# 1 - s1
+			# 01 - s2
+			# 000 - l
+			# 0011 - l1
+			# 00100 - b
+			# 00101 - l2
 			s1 = b' eisatrnolcdugm-'
 			s2 = b"ph1/0by2.fwv=53|49687SAkTCPMI,'B"
 
@@ -86,16 +85,16 @@ def compress(b):
 					index = s1.index(c)
 					bits += to_bits(index, 4)
 					i += 1
-					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 				elif c in s2:
 					bits += [0, 1]
 					index = s2.index(c)
 					bits += to_bits(index, 5)
 					i += 1
 				else:
-					bits += [0, 0, 0]
+					bits += [0, 0, 1, 0, 0]
 					bits += to_bits(c, 8)
 					i += 1
+				k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 			else:
 				t, k = matches[0]
 				if t == 'l2':
@@ -103,11 +102,11 @@ def compress(b):
 					bits += to_bits(l2.index(k), 5)
 					i += len(k)
 				elif t == 'l1':
-					bits += [0, 0, 1, 0, 0]
+					bits += [0, 0, 1, 1]
 					bits += to_bits(l1.index(k), 5)
 					i += len(k)
 				else:
-					bits += [0, 0, 1, 1]
+					bits += [0, 0, 0]
 					bits += to_bits(l.index(k), 4)
 					i += len(k)
 				if k[-1] == ord(' '):
@@ -115,6 +114,12 @@ def compress(b):
 				else:
 					k_ = 'afterletter'
 		else:
+			# 1 - s2
+			# 01 - s1
+			# 000 - l
+			# 0011 - l1
+			# 00100 - l2
+			# 00101 - b
 			s1 = b'|taoS2i[wsc Abpf'
 			s2 = b"rnMTmlhedCJIP1F(DBNOEHgLR=GWuU{'"
 			matches = L1[c]
@@ -122,36 +127,34 @@ def compress(b):
 			matches = [j for j in matches if b.startswith(j[1], i)]
 			if len(matches) == 0:
 				if c in s1:
-					bits += [1]
+					bits += [0, 1]
 					index = s1.index(c)
 					bits += to_bits(index, 4)
 					i += 1
-					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 				elif c in s2:
-					bits += [0, 1]
+					bits += [1]
 					index = s2.index(c)
 					bits += to_bits(index, 5)
 					i += 1
-					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 				else:
-					bits += [0, 0, 0]
+					bits += [0, 0, 1, 0, 1]
 					bits += to_bits(c, 8)
 					i += 1
-					k_ = 'afterspace' if c == ord(' ') else 'afterletter'
+				k_ = 'afterspace' if c == ord(' ') else 'afterletter'
 			else:
 				t, k = matches[0]
 				if t == 'l2':
-					bits += [0, 0, 1, 0, 1]
+					bits += [0, 0, 1, 0, 0]
 					bits += to_bits(l2_.index(k), 5)
 					i += len(k)
 					k_ = 'afterletter'
 				elif t == 'l1':
-					bits += [0, 0, 1, 0, 0]
+					bits += [0, 0, 1, 1]
 					bits += to_bits(l1_.index(k), 5)
 					i += len(k)
 					k_ = 'afterletter'
 				else:
-					bits += [0, 0, 1, 1]
+					bits += [0, 0, 0]
 					bits += to_bits(l_.index(k), 4)
 					i += len(k)
 					k_ = 'afterletter'

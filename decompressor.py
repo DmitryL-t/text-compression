@@ -62,22 +62,14 @@ def decompress(b):
 				k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 			elif lst == [0, 0, 0]:
 				k = int(''.join([str(_) for _ in bits[i + 3:i + 3 + 4]]), 2)
-				if k_ == 'afterletter':
-					b_ = l[k]
-				else:
-					b_ = l_[k]
-				bytes_ += b_
+				bytes_ += l[k]
 				i += 3 + 4
-				k_ = ends_with_space_k(b_)		
+				k_ = ends_with_space_k(l[k])		
 			elif lst == [0, 0, 1, 1]:
 				k = int(''.join([str(_) for _ in bits[i + 4:i + 4 + 5]]), 2)
-				if k_ == 'afterletter':
-					b_ = l1[k]
-				else:
-					b_ = l1_[k]
-				bytes_ += b_
+				bytes_ += l1[k]
 				i += 4 + 5
-				k_ = ends_with_space_k(b_)
+				k_ = ends_with_space_k(l1[k])
 			elif lst == [0, 0, 1, 0, 0]:
 				x = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 8]]), 2)
 				bytes_.append(x)
@@ -85,13 +77,9 @@ def decompress(b):
 				k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 			else:
 				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
-				if k_ == 'afterletter':
-					b_ = l2[k]
-				else:
-					b_ = l2_[k]
-				bytes_ += b_
+				bytes_ += l2[k]
 				i += 5 + 5
-				k_ = ends_with_space_k(b_)
+				k_ = ends_with_space_k(l2[k])
 		else:
 			s1 = b'|taoS2i[wsc Abpf'
 			s2 = b"rnMTmlhedCJIP1F(DBNOEHgLR=GWuU{'"
@@ -110,31 +98,19 @@ def decompress(b):
 				k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 			elif lst == [0, 0, 0]:
 				k = int(''.join([str(_) for _ in bits[i + 3:i + 3 + 4]]), 2)
-				if k_ == 'afterletter':
-					b_ = l[k]
-				else:
-					b_ = l_[k]
-				bytes_ += b_
+				bytes_ += l_[k]
 				i += 3 + 4
-				k_ = ends_with_space_k(b_)
+				k_ = ends_with_space_k(l_[k])
 			elif lst == [0, 0, 1, 1]:
 				k = int(''.join([str(_) for _ in bits[i + 4:i + 4 + 5]]), 2)
-				if k_ == 'afterletter':
-					b_ = l1[k]
-				else:
-					b_ = l1_[k]
-				bytes_ += b_
+				bytes_ += l1_[k]
 				i += 4 + 5
-				k_ = ends_with_space_k(b_)
+				k_ = ends_with_space_k(l1_[k])
 			elif lst == [0, 0, 1, 0, 0]:
 				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
-				if k_ == 'afterletter':
-					b_ = l2[k]
-				else:
-					b_ = l2_[k]
-				bytes_ += b_
+				bytes_ += l2_[k]
 				i += 5 + 5
-				k_ = ends_with_space_k(b_)
+				k_ = ends_with_space_k(l2_[k])
 			else:
 				x = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 8]]), 2)
 				bytes_.append(x)

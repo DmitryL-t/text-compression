@@ -1,6 +1,10 @@
-file = open('wiki_singapore.bytes', 'rb')
-b = file.read()
-file.close()
+names = ['Singapore', '2026 Iran war', 'Internet', 'Mahatma Gandhi', 'Constitution', 'Democracy', 'Vladimir Lenin', 'Law', 'Film', 'France']
+file_list = []
+for name in names:
+	file = open(name + '.bytes', 'rb')
+	b = file.read()
+	file.close()
+	file_list.append(b)
 
 def ends_with_space_k(b):
 	if b[-1] == ord(' '):
@@ -119,8 +123,15 @@ def decompress(b):
 
 	return bytes(bytes_)
 
-decompressed = decompress(b)
-file = open('wiki_x.txt', 'rb')
-b = file.read()
-file.close()
-print(decompressed == b)
+decompressed_files = []
+for i in range(10):
+	b = file_list[i]
+	decompressed_files.append(decompress(b))
+
+
+for i in range(10):
+	name = names[i]
+	file = open(name + '.txt', 'rb')
+	b = file.read()
+	file.close()
+	print(decompressed_files[i] == b)

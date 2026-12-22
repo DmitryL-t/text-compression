@@ -1,12 +1,26 @@
 import zlib, bz2, lzma
-file = open('wiki_x.txt', 'rb')
-b = file.read()
-file.close()
+names = ['Singapore', '2026 Iran war', 'Internet', 'Mahatma Gandhi', 'Constitution', 'Democracy', 'Vladimir Lenin', 'Law', 'Film', 'France']
+file_list = []
+for name in names:
+	file = open(name + '.txt', 'rb')
+	b = file.read()
+	file.close()
+	file_list.append(b)
 
-print('////', len(b))
-print('zlib', len(zlib.compress(b, level=9)))
-print(' bz2', len(bz2.compress(b, 9)))
-print('lzma', len(lzma.compress(b, preset=9)))
+wiki_len = 0
+zlib_len = 0
+bz2_len = 0
+lzma_len = 0
+for b in file_list:
+	wiki_len += len(b)
+	zlib_len += len(zlib.compress(b, level=9))
+	bz2_len += len(bz2.compress(b, 9))
+	lzma_len += len(lzma.compress(b, preset=9))
+
+print('////', wiki_len)
+print('zlib', zlib_len)
+print(' bz2', bz2_len)
+print('lzma', lzma_len)
 
 def to_bits(i, N=8):
 	return [int(i) for i in bin(i)[2:].zfill(N)]
@@ -174,11 +188,22 @@ def compress(b):
 		bytes_.append(int(''.join(l), 2))
 	return bytes(bytes_)
 
-compressed = compress(b)
-print('----', len(compressed))
-print('---z', len(zlib.compress(compressed, level=9)))
-print('---b', len(bz2.compress(compressed, 9)))
-print('---l', len(lzma.compress(compressed, preset=9)))
-file = open('wiki_singapore.bytes', 'wb')
-file.write(compressed)
-file.close()
+compress_len = 0
+zlib_compress_len = 0
+bz2_compress_len = 0
+lzma_compress_len = 0
+for i in range(10):
+	b = file_list[i]
+	compressed = compress(b)
+	file = open(names[i] + '.bytes', 'wb')
+	file.write(compressed)
+	file.close()
+	compress_len += len(compressed)
+	zlib_compress_len += len(zlib.compress(compressed, level=9))
+	bz2_compress_len += len(bz2.compress(compressed, 9))
+	lzma_compress_len += len(lzma.compress(compressed, preset=9))
+
+print('----', compress_len)
+print('---z', zlib_compress_len)
+print('---b', bz2_compress_len)
+print('---l', lzma_compress_len)

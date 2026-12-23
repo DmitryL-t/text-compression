@@ -57,9 +57,9 @@ def compress(b):
 		byte = k[0]
 		L[byte].append((j, k))
 
-	l2_ = ['Japan', 'media', 'September ', '|journal=', 'December ', 'is the ', 'their', '|editor-', 'Malaysia', 'language', 'and the ', 'January ', 'best', 'second', '|page=', 'nation', 'which ', 'have', 'March ', 'April ', 'level', 'first', 'that ', 'world', 'June ', 'from ', 'year', 'also', 'has ', 'Asia', 'from', 'its']
-	l1_ = ['|url-status=dead', 'one of', '|url=https://', '|url=http://', '|url-status=', 'over', 'includ', 'November ', 'South', 'February ', 'October ', 'part', 'Chin', 'of the ', 'known ', '|last=', '|date=', 'Times', 'July ', 'with ', 'was ', 'May ', 'The ', 'with', 'name', 'news', 'on ', 'by ', '200', 'is ', 'is', 'a ']
-	l_ = ['|archive-url=https://web.archive.org/web/', 'August ', 'public', 'per', 'Singapore', 'and ', 'the ', 'to ', '202', 'in ', '201', 'of ', 'the', 'in', '[[', 'of']
+	l2_ = [' |quote=', '{{Main|', ']], [[', "hasn't", 'thumb', '==== ', '=== ', ']], ', ' ===', '&pg=', ', [[', '\n\n\n', '== ', ' ==', '|thumb|', 'decrease', 'color', '<!--', '-->', 'Britain', 'level', 'Japan', 'best', 'Malaysia', 'groups', 'increase', 'rank', 'change', 'known ', 'one of', 'area', 'second', 'group', 'Chin', '          ', 'media', '|editor-', 'South', '        ', 'Asia', '|journal=', 'language', 'public', 'is the ', '|page=', 'who ', 'year', 'nation', 'Times', 'who', 'includ', 'September ', 'world', 'December ', 'their', 'November ', 'also ', 'over', 'May ', '|url-status=dead', 'have', 'part', 'August ', 'first']
+	l1_ = ['June ', 'its', 'January ', 'has ', 'also', 'April ', '}}</ref>', 'October ', 'per', 'February ', 'July ', 'which ', '|url=http://', 'and the ', 'March ', '200', 'from ', 'from', 'news', '|last=', '|url-status=', 'Singapore', 'The ', 'with ', '|archive-url=https://web.archive.org/web/', 'name', 'was ', 'that ', 'with', 'is ', 'on ', 'by ']
+	l_ = ['is', '|date=', '|url=https://', 'of the ', '201', '202', 'a ', 'to ', 'in ', 'and ', 'in', '[[', 'of ', 'of', 'the ', 'the']
 
 	l2_ = [bytes(i, 'utf-8') for i in l2_]
 	l1_ = [bytes(i, 'utf-8') for i in l1_]
@@ -159,7 +159,7 @@ def compress(b):
 				t, k = matches[0]
 				if t == 'l2':
 					bits += [0, 0, 1, 0, 0]
-					bits += to_bits(l2_.index(k), 5)
+					bits += to_bits(l2_.index(k), 6)
 					i += len(k)
 					k_ = 'afterletter'
 				elif t == 'l1':

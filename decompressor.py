@@ -27,9 +27,9 @@ def decompress(b):
 
 	bytes_ = bytearray()
 
-	l2 = [' |url-access=', '[[Category:', ' |first2=', '.gov.', '[[File:', ' |pages=', ' |newspaper=', 'books.google.com/books?id=', ' |first1=', ' |last1=', ' |isbn=', 'article', 'world', 'national', ' |work=', 'and ', ' |year=', ' |website=', ' |first=', ' |last=', '<ref name="', 'asia', 'year', 'times', ' |location=', '.html', ' |url-status=dead', '{{cite news ', ' |url-status=live', ' is ', ' |url=http://', 'The ']
-	l1 = ['its', '202', "'s ", 'port', 'first', '200', 'news', ' |author=', 'the', ' a ', ' |url=https://', ' |publisher=', 'gov', ' |date=', ' |url-status=', 'singapore', ' |archive-url=https://web.archive.org/web/', ' |archive-url=', ' |archive-date=', 'https://web.archive.org/web/', 'an ', '.com/', '<ref>{{cite ', ' |access-date=', 'http://', '201', 'Singapore', '.org/', 'on ', '<ref>', '}}</ref>', '</ref>']
-	l = [']] ', ' |title=', ' in ', ' and ', '\r\n', 'www.', '{{', '}}', 'https://', ' [[', ' of ', ', ', ' the ', ']]', 'is', 'in']
+	l2 = ['books.google.com/books?id=', ' |url-status=dead', ' |url-status=live', ' |url-access=', ' |url=http://', ' |newspaper=', '{{cite news ', '[[Category:', '<ref name="', ' |location=', '          ', ' |website=', ' |first2=', ' |author=', ' |first1=', 'decrease', ' |quote=', 'increase', ' |pages=', ' |last1=', '        ', 'national', ' |first=', 'Britain', 'million', '{{Main|', '|thumb|', '[[File:', ' |isbn=', 'article', ' |work=', ' |year=', ' |last=', 'groups', 'change', ']], [[', '==== ', 'color', 'group', 'thumb', 'also ', 'times', 'world', '.html', '<!--', 'who ', 'area', ' ===', '=== ', '&pg=', 'rank', ', [[', 'asia', 'year', ' is ', ']], ', 'port', '-->', 'who', ' ==', '== ', '000', 'ese', "'s "]
+	l1 = [' |archive-url=https://web.archive.org/web/', 'https://web.archive.org/web/', ' |archive-date=', ' |url=https://', ' |archive-url=', ' |access-date=', ' |url-status=', ' |publisher=', '<ref>{{cite ', 'singapore', '}}</ref>', ' |title=', ' |date=', 'http://', '</ref>', '.gov.', 'first', '.com/', '.org/', '<ref>', ' and ', 'The ', 'news', ' in ', 'its', ' a ', 'gov', 'an ', '200', ']] ', 'on ', '202']
+	l = ['Singapore', 'https://', ' the ', 'www.', 'and ', ' of ', ' [[', '201', 'the', '\r\n', '{{', '}}', ', ', ']]', 'is', 'in']
 
 	l2 = [bytes(i, 'utf-8') for i in l2]
 	l1 = [bytes(i, 'utf-8') for i in l1]
@@ -80,9 +80,9 @@ def decompress(b):
 				i += 5 + 8
 				k_ = 'afterspace' if x == ord(' ') else 'afterletter'
 			else:
-				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
+				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 6]]), 2)
 				bytes_ += l2[k]
-				i += 5 + 5
+				i += 5 + 6
 				k_ = ends_with_space_k(l2[k])
 		else:
 			s1 = b'|taoS2i[wsc Abpf'

@@ -1,5 +1,5 @@
 # text-compression
-A project that compresses the text of Wikipedia articles (slowly). Compresses 10 Wikipedia articles from 2,015,385 bytes to 1,113,636. Zlib compresses it to 674,405 bytes, bz2 to 557,139 bytes, and lzma to 583,652 bytes.
+A project that compresses the text of Wikipedia articles (slowly). Compresses 10 Wikipedia articles from 2,015,385 bytes to 1,110,508. Zlib compresses it to 674,405 bytes, bz2 to 557,139 bytes, and lzma to 583,652 bytes.
 
 ## Articles
 Singapore - <https://en.wikipedia.org/w/index.php?title=Singapore&oldid=1392338489>

@@ -35,9 +35,9 @@ def decompress(b):
 	l1 = [bytes(i, 'utf-8') for i in l1]
 	l = [bytes(i, 'utf-8') for i in l]
 
-	l2_ = ['Japan', 'media', 'September ', '|journal=', 'December ', 'is the ', 'their', '|editor-', 'Malaysia', 'language', 'and the ', 'January ', 'best', 'second', '|page=', 'nation', 'which ', 'have', 'March ', 'April ', 'level', 'first', 'that ', 'world', 'June ', 'from ', 'year', 'also', 'has ', 'Asia', 'from', 'its']
-	l1_ = ['|url-status=dead', 'one of', '|url=https://', '|url=http://', '|url-status=', 'over', 'includ', 'November ', 'South', 'February ', 'October ', 'part', 'Chin', 'of the ', 'known ', '|last=', '|date=', 'Times', 'July ', 'with ', 'was ', 'May ', 'The ', 'with', 'name', 'news', 'on ', 'by ', '200', 'is ', 'is', 'a ']
-	l_ = ['|archive-url=https://web.archive.org/web/', 'August ', 'public', 'per', 'Singapore', 'and ', 'the ', 'to ', '202', 'in ', '201', 'of ', 'the', 'in', '[[', 'of']
+	l2_ = [' |quote=', '{{Main|', ']], [[', "hasn't", 'thumb', '==== ', '=== ', ']], ', ' ===', '&pg=', ', [[', '\n\n\n', '== ', ' ==', '|thumb|', 'decrease', 'color', '<!--', '-->', 'Britain', 'level', 'Japan', 'best', 'Malaysia', 'groups', 'increase', 'rank', 'change', 'known ', 'one of', 'area', 'second', 'group', 'Chin', '          ', 'media', '|editor-', 'South', '        ', 'Asia', '|journal=', 'language', 'public', 'is the ', '|page=', 'who ', 'year', 'nation', 'Times', 'who', 'includ', 'September ', 'world', 'December ', 'their', 'November ', 'also ', 'over', 'May ', '|url-status=dead', 'have', 'part', 'August ', 'first']
+	l1_ = ['June ', 'its', 'January ', 'has ', 'also', 'April ', '}}</ref>', 'October ', 'per', 'February ', 'July ', 'which ', '|url=http://', 'and the ', 'March ', '200', 'from ', 'from', 'news', '|last=', '|url-status=', 'Singapore', 'The ', 'with ', '|archive-url=https://web.archive.org/web/', 'name', 'was ', 'that ', 'with', 'is ', 'on ', 'by ']
+	l_ = ['is', '|date=', '|url=https://', 'of the ', '201', '202', 'a ', 'to ', 'in ', 'and ', 'in', '[[', 'of ', 'of', 'the ', 'the']
 
 	l2_ = [bytes(i, 'utf-8') for i in l2_]
 	l1_ = [bytes(i, 'utf-8') for i in l1_]
@@ -111,9 +111,9 @@ def decompress(b):
 				i += 4 + 5
 				k_ = ends_with_space_k(l1_[k])
 			elif lst == [0, 0, 1, 0, 0]:
-				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 5]]), 2)
+				k = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 6]]), 2)
 				bytes_ += l2_[k]
-				i += 5 + 5
+				i += 5 + 6
 				k_ = ends_with_space_k(l2_[k])
 			else:
 				x = int(''.join([str(_) for _ in bits[i + 5:i + 5 + 8]]), 2)

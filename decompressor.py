@@ -44,6 +44,7 @@ def decompress(b):
 	l_ = [bytes(i, 'utf-8') for i in l_]
 
 	lst_ = [[1], [0, 1], [0, 0, 0], [0, 0, 1, 1], [0, 0, 1, 0, 0], [0, 0, 1, 0, 1]]
+
 	k_ = 'afterletter'
 	n = len(bits)
 	i = 0
